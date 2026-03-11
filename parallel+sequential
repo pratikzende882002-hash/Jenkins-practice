@@ -19,7 +19,7 @@ pipeline {
                 }
                 stage('deploy-2'){
                     steps{
-                        sh'sudo echo "This is my server" > index.html'
+                        sh 'sudo echo "This is my server" > index.html'
                         sh 'sudo mv index.html /var/www/html/index.html'
                     }
                 }
@@ -27,12 +27,12 @@ pipeline {
                     parallel{
                         stage('stage-1'){
                             steps{
-                                sh 'sudo echo i am writing parallel and sequential pipelines'
+                                echo "i am writing parallel and sequential pipelines"
                             }
                         }
                         stage('stage-2'){
                             steps{
-                                sh'sudo this is pipeline of nginx installation'
+                                echo "this is pipeline of nginx installation"
                                 
                             }
                         }
